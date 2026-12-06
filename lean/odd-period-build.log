@@ -1,0 +1,77 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+ℹ [820/841] Replayed Research
+info: ././././Research.lean:58:0: 'Abuku.large_prime_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Research.lean:67:0: 'Abuku.one_hole_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Research.lean:102:0: 'Abuku.examples' does not depend on any axioms
+ℹ [821/841] Replayed EightCuts
+info: ././././EightCuts.lean:11:0: 'Abuku.eight_cut_table' depends on axioms: [propext]
+ℹ [822/841] Replayed PowerCuts
+info: ././././PowerCuts.lean:70:0: 'Abuku.PowerCuts.unique_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [823/841] Replayed MaskPeriod
+info: ././././MaskPeriod.lean:53:0: 'Abuku.PowerCuts.unique_cut_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [824/841] Replayed PairCount
+warning: ././././PairCount.lean:59:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: ././././PairCount.lean:80:0: 'Abuku.PowerCuts.count_even_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PairCount.lean:81:0: 'Abuku.PowerCuts.count_odd_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PairCount.lean:131:0: 'Abuku.PowerCuts.internal_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PairCount.lean:132:0: 'Abuku.PowerCuts.counted_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [825/841] Replayed WordCuts
+info: ././././WordCuts.lean:58:0: 'Abuku.wordTest_stable' depends on axioms: [propext, Quot.sound]
+info: ././././WordCuts.lean:59:0: 'Abuku.isUlam_iff_one_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././WordCuts.lean:86:0: 'Abuku.isUlam_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [826/841] Replayed SmallGap
+info: ././././SmallGap.lean:33:0: 'Abuku.one_hole_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [827/841] Replayed ThreeCuts
+info: ././././ThreeCuts.lean:30:0: 'Abuku.threeBlock_cut_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeCuts.lean:56:0: 'Abuku.threeBlock_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeCuts.lean:84:0: 'Abuku.threeBlock_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeCuts.lean:85:0: 'Abuku.threeBlock_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [828/841] Replayed ThreeCount
+info: ././././ThreeCount.lean:72:0: 'Abuku.threeBlock_cut_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [829/841] Replayed ThreeBridge
+info: ././././ThreeBridge.lean:73:0: 'Abuku.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [830/841] Replayed TwoRule
+info: ././././TwoRule.lean:130:0: 'Abuku.twoBlock_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TwoRule.lean:131:0: 'Abuku.conjecture_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TwoRule.lean:140:0: 'Abuku.conjecture_four_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [831/841] Replayed ArbitraryMiddle
+info: ././././ArbitraryMiddle.lean:32:0: 'Abuku.arbitrary_middle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ArbitraryMiddle.lean:71:0: 'Abuku.threeRunTest_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ArbitraryMiddle.lean:72:0: 'Abuku.middle_three_counterexample' does not depend on any axioms
+ℹ [832/841] Replayed BoundaryPeriod
+info: ././././BoundaryPeriod.lean:45:0: 'Abuku.boundary_period_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././BoundaryPeriod.lean:58:0: 'Abuku.boundary_power_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././BoundaryPeriod.lean:109:0: 'Abuku.period_from_finite_checks' depends on axioms: [propext, Quot.sound]
+info: ././././BoundaryPeriod.lean:127:0: 'Abuku.finite_checks_of_period' depends on axioms: [propext, Quot.sound]
+ℹ [833/841] Replayed PeriodSeams
+info: ././././PeriodSeams.lean:49:0: 'Abuku.period_iff_seams' depends on axioms: [propext, Quot.sound]
+info: ././././PeriodSeams.lean:118:0: 'Abuku.even_row_seam_of_previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [834/841] Replayed RunSymmetry
+info: ././././RunSymmetry.lean:61:0: 'Abuku.threeRunTest_symm' depends on axioms: [propext, Quot.sound]
+info: ././././RunSymmetry.lean:62:0: 'Abuku.period_iff_one_seam' depends on axioms: [propext, Quot.sound]
+info: ././././RunSymmetry.lean:63:0: 'Abuku.even_period_of_previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [835/841] Replayed EvenParity
+info: ././././EvenParity.lean:95:0: 'Abuku.even_parity_of_odd_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././EvenParity.lean:138:0: 'Abuku.even_period_of_odd_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [836/841] Replayed NeighborCounts
+info: ././././NeighborCounts.lean:77:0: 'Abuku.previous_mask_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NeighborCounts.lean:174:0: 'Abuku.odd_odd_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NeighborCounts.lean:175:0: 'Abuku.even_middle_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NeighborCounts.lean:186:0: 'Abuku.even_middle_ulam_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [837/841] Replayed ExactPeriod
+info: ././././ExactPeriod.lean:69:0: 'Abuku.rightPeriod_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ExactPeriod.lean:70:0: 'Abuku.even_rightPeriod_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [838/841] Built SixPeriod
+info: ././././SixPeriod.lean:66:0: 'Abuku.middle_six_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [839/841] Built OddPeriod
+info: ././././OddPeriod.lean:139:0: 'Abuku.odd_no_rightPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././OddPeriod.lean:182:0: 'Abuku.middle_three_pascal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././OddPeriod.lean:240:0: 'Abuku.middle_three_even_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././OddPeriod.lean:241:0: 'Abuku.three_no_rightPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././OddPeriod.lean:252:0: 'Abuku.odd_middle_no_positive_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [840/841] Built SumConverse
+info: ././././SumConverse.lean:194:0: 'Abuku.bounded_sum_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././SumConverse.lean:195:0: 'Abuku.dependsOnSum_iff_power_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././SumConverse.lean:196:0: 'Abuku.middle_three_equal_sums' does not depend on any axioms
+Build completed successfully.

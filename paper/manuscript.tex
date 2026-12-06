@@ -1,0 +1,571 @@
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb,booktabs,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\U}{\mathcal U}
+\newcommand{\bit}{\mathbin{\&}}
+\title{When does the outer sum determine a three-run Ulam word?}
+\author{Abukuzeni Mathematics Research Group\\Working paper 002}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed middle length $m\ge2$, we characterize when membership of $0^a1^m0^b$ in the binary Ulam set depends only on $a+b$ for positive $a,b$. This happens exactly when $m$ is a power of two, in which case membership is equivalent to $a+b\equiv1\pmod m$. The forward formula proves Conjecture~4 of Adutwum et al. Outside the powers of two we construct a pair of words of the same length with opposite membership and give a bound on their length. A related classification concerns translation of one outer coordinate for all nonnegative outer lengths: a positive common period exists exactly for even $m$. The proofs are accompanied by a Lean~4 formalization.
+\end{abstract}
+
+\section{Words, sums and periods}
+The one-letter words $0$ and $1$ belong to $\U$. A longer binary word belongs to $\U$ precisely when exactly one cut splits it into two distinct, nonempty members of $\U$, in their order of occurrence. In particular, no constant word of length at least two belongs: the length-two split has equal factors, and every longer split has a constant factor of length at least two, by induction. Write $T_m(a,b)$ for the indicator of $0^a1^m0^b\in\U$.
+
+\begin{theorem}\label{main}
+Fix $m\ge2$. On $a,b\ge1$, $T_m(a,b)$ depends only on $a+b$ if and only if $m=2^k$ for some $k\ge1$. In that case
+\[
+ T_m(a,b)=1\quad\Longleftrightarrow\quad a+b\equiv1\pmod m .
+\]
+If $2^k<m<2^{k+1}$ there are positive $a,b,c$ with $a+b=1+c\le 2^{k+1}+2^k+1$ and $T_m(a,b)=1$, $T_m(1,c)=0$.
+\end{theorem}
+The original conjecture uses the total word length $n=a+m+b$, which has the same residue as $a+b$ modulo $m$. Adutwum et al. state the general conjecture and establish the cases $m=2,4$ in \cite{ad}. Clark discusses the same conjecture and classifies the case where an outer block has length one in Theorem~1.10 of \cite{clark}. The two-block criterion used below is already in \cite{ad}. Mandelshtam studies words with exactly two occurrences of $1$, allowing a gap between them \cite{mand}. Our results concern a contiguous middle block of variable length. For a small instance of the converse, $T_3(3,4)=1$ and $T_3(1,6)=0$: both words have length ten.
+
+\section{Counting valid cuts}
+Write $u\bit v$ for bitwise AND. For positive $r,s$, the two-block word $0^r1^s$ belongs to $\U$ precisely when $(r-1)\bit(s-1)=0$. The criterion also holds after interchanging the letters or reversing the word. Indeed, when both blocks have length at least two, only the two cuts isolating an end letter can contribute, so the indicator is the exclusive OR of its two predecessors. The boundary with one block of length one has value one throughout. Pascal's recurrence modulo two gives $\binom{r+s-2}{r-1}\bmod2$, which is one exactly when the binary addition has no carries.
+
+For $s,A,B\ge0$ put
+\[
+ C_s(A,B)=\#\{(x,y)\in\mathbb N_0^2:x+y=s,\ x\bit A=y\bit B=0\}.
+\]
+For $a,b\ge1$ set $A=a-1$, $B=b-1$. Counting cuts gives
+\begin{equation}\label{rec}
+T_m(a,b)=\big[ T_m(a-1,b)+C_{m-2}(A,B)+T_m(a,b-1)=1\big].
+\end{equation}
+Here brackets denote an indicator. A cut strictly inside the ones leaves $x+1$ and $y+1$ ones on the two sides; its factors start with different letters and the two-block criterion tests them. All remaining valid cuts must isolate an outer zero. This also accounts for cuts at a block boundary when the adjacent outer run has length one. On either axis the two-block criterion applies; $T_m(0,0)=0$.
+
+For example, take $(a,m,b)=(1,4,4)$ and cut the word as
+\(\mathtt{0111}\mid\mathtt{10000}\).
+The two pieces have three and one ones, so the central count uses
+$(x,y)=(2,0)$ after subtracting one from each length. Here $A=0$ and
+$B=3$. The mask tests are $2\bit0=0$ and $0\bit3=0$, so this is a
+valid cut. Among the nonnegative pairs with $x+y=2$, the test
+$y\bit3=0$ leaves only $y=0$. This gives exactly one central cut.
+
+\section{Powers of two}
+\begin{lemma}\label{count}
+Let $M=2^k$, $k\ge1$, and $0\le A,B<M$. If $A+B=M-1$, then $C_{M-2}(A,B)=1$. Conversely, if this count is one then $A+B\in\{0,M-1,M\}$.
+\end{lemma}
+\begin{proof}
+For target $H-1$, $H$ a power of two, the two summands are bitwise complements in the low $\log_2 H$ places. At each bit the digit 1 must be assigned to one summand. The two mask digits allow two choices if both are zero, one choice if exactly one is zero, and zero choices if both are one. The count is the product of these independent choices. It is one exactly when the masks are bitwise complements, equivalently $u+v=H-1$ for $u,v<H$.
+
+Induct on $k$, starting with $M=2$, for which the target is zero. In the step write $M=2H$, $u=\lfloor A/2\rfloor$, $v=\lfloor B/2\rfloor$. Two even summands give $D=C_{H-1}(u,v)$ choices. Two odd summands give $E=C_{H-2}(u,v)$ additional choices only when both masks are even. If at least one mask is odd, the whole count is $D$, and $D=1$ gives $A+B=2H-1$ or $2H$. Conversely $A+B=2H-1$ forces opposite parity and $u+v=H-1$. If both masks are even and $D=1$, then $E=1$ by induction and their sum is two. If $D+E=1$ it follows that $E=1$ and $D=0$. Induction gives $u+v\in\{0,H-1,H\}$, and $D=0$ excludes $H-1$. Doubling gives the two remaining possibilities.
+\end{proof}
+\begin{proof}[Proof of the power-of-two formula]
+Induct on $a+b$. Each outer cut contributes exactly when $a+b\equiv2\pmod M$: the shorter word satisfies the induction hypothesis, or on an axis the two-block criterion gives the same test. Thus the outer contributions are simultaneously zero or simultaneously one. The central count depends only on the residues of $A,B$ modulo $M$, since $x,y\le M-2$. Write $S$ for the sum of those residues. If $S=0$ or $M$, both outer cuts contribute. Otherwise the word is accepted exactly when the central count is one, which by Lemma~\ref{count} is equivalent to $S=M-1$. This is precisely $a+b\equiv1\pmod M$.
+\end{proof}
+
+\section{A bounded witness between successive powers}
+\begin{proof}[Proof of the converse in Theorem~\ref{main}]
+Let $P=2^{k+1}$, $P/2<m<P$, and $t=m-2$. The low $k+1$ digits of $t$ have a zero above the units place: a number with all those higher digits set would be at least $P-2$. Choose such a place of value $d$. Then $2\le d\le P/2$ and $t\bit d=0$. At $(d+1,P)$ the central count is one: $y\bit(P-1)=0$ forces $y=0$, and $x=t$ is allowed.
+
+We use the one-letter boundary rule $T_m(1,c)=[P\mid c]$ for $c\ge1$ (Clark, Theorem~1.10, using the complement symmetry of his Theorem~1.1; the formal proof derives the two rejections directly). In particular $c=P+d-1$ and $c=P+d$ both give rejection. If either $(d,P)$ or $(d+1,P-1)$ gives acceptance, pair it with $(1,P+d-1)$; their outer sums agree. If both give rejection, equation~\eqref{rec} at $(d+1,P)$ leaves its unique central cut, so pair it with $(1,P+d)$. The larger of the two possible sums is $P+d+1\le P+P/2+1$. This constructs the required witness.
+\end{proof}
+
+\section{Common periods on the closed quadrant}
+A different question fixes one outer length and translates the other by the same amount in every row. Write $P$ for the least power of two at least $m$.
+\begin{theorem}\label{period}
+For $m\ge2$ and $p>0$, the identity $T_m(a,b+p)=T_m(a,b)$ holds for every $a,b\ge0$ if and only if $m$ is even and $P\mid p$. The same conclusion holds after exchanging the coordinates.
+\end{theorem}
+For example $m=6$ has least common period eight, even though membership can distinguish words of the same outer sum. The boundary is part of this theorem. The odd case concerns a period common to all rows from the origin; it makes no assertion about eventual periodicity of individual rows.
+
+\paragraph{Proof with formal lemmas.}
+On $a=0$, $b\ge1$, the indicator tests $(m-1)\bit(b-1)=0$. This row has period $P$. No proper divisor of $P$ is a period: for $P/2$ compare masks $0,P/2$, since $P/2$ is set in $m-1$. Any period induces its gcd with $P$ as a period on residue classes, so every common period is divisible by $P$.
+
+For even $m$ the cut recurrence has the following parity reduction on positive coordinates: equal parities give rejection, and opposite parities give acceptance exactly when $C_{m-2}(a-1,b-1)=1$. The formal arithmetic lemma underlying the reduction is \texttt{previous\_mask\_small} in \texttt{NeighborCounts.lean}. Splitting $x,y$ by their low bits evaluates the counts with halved masks. For two odd outer lengths the result forces either at least two central cuts or a total count of zero or three, proving rejection by induction. The other parity cases follow from \eqref{rec}. Matching the axis to the opposite edge of the $P$-square then gives the precise reduction
+\[
+ T_m(a,b)=T_m(a\bmod P,b\bmod P)
+\]
+(\texttt{even\_middle\_ulam\_mod}). This proves sufficiency, including the axes.
+
+For odd $m\ge5$ put $t=m-2$. For any positive multiple $q$ of $P$, the boundary gives $T_m(2,0)=1$. For $0\le j\le3$, $y\le t$, the condition $y\bit(q-1-j)=0$ says exactly that every set bit of $y$ is set in $j$. For the row with outer length two the central counts at columns $q-3,q-2,q-1,q$ are therefore $2,0,1,0$, respectively. For outer length one the counts at $q-2,q-1,q$ are $2,2,1$. At column $q$ the axis predecessor is rejected since $(m-1)\bit(q-1)=m-1\ne0$. Hence the length-one row at these columns is $0,0,1$. Applying \eqref{rec} successively to row two now gives $0,0,1,0$. Thus $T_m(2,q)\ne T_m(2,0)$.
+
+For $m=3$, set $G(u,v)=T_3(2u,2v)$. Substitution in \eqref{rec} gives the XOR recurrence $G(u+1,v+1)=G(u,v+1)\mathbin{\mathrm{xor}}G(u+1,v)$ (\texttt{middle\_three\_pascal}). Its axes alternate, starting at zero. The indicator $[(u+1)\bit(v+1)=0]$ has the same axes and recurrence by Pascal parity, hence equals $G$. A candidate $p$ is divisible by four. Put $r=p/2$, a positive even integer. At $(p-2,0)$ the mask test is $r\bit1=0$; at $(p-2,p)$ it is $r\bit(r+1)=r\ne0$. This excludes $p$. Reversal exchanges the two coordinates. \hfill$\square$
+
+\section{Formal verification and provenance}
+Membership in the development is defined by recursion on word length and enumeration of ordered cuts. Its equivalence to the recurrence is proved in \texttt{threeRunTest\_correct}. The main proof identifiers are listed below. The archived build uses Lean and mathlib 4.19.0. From the extracted project run \texttt{lake exe cache get} followed by \texttt{lake build}; \texttt{odd-period-build.log} records the completed build. The axiom reports for the classification theorems list \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The example of length ten has no axiom dependencies.
+\begin{center}\small
+\begin{tabular}{ll}\toprule
+Claim & Lean identifier\\\midrule
+Original conjecture & \texttt{conjecture\_four}\\
+Witness and converse & \texttt{bounded\_sum\_witness}, \texttt{dependsOnSum\_iff\_power\_two}\\
+Even periods & \texttt{even\_rightPeriod\_iff}\\
+Odd periods & \texttt{odd\_middle\_no\_positive\_period}\\\bottomrule
+\end{tabular}
+\end{center}
+This research used ChatGPT/Codex for exploration, formalization and drafting, and Muse (Omochi) for independent arguments and rebuilds. The human project lead directed the investigation of dyadic dependence and its converse. The independent checks covered the converse and both parity cases of the period theorem. The review of the first draft included a separate rebuild of the archived Lean project. The original authors were contacted on 6 December 2026; human external review remains open. Appendix~\ref{app-even} gives the detailed proof for even middle lengths and identifies the corresponding Lean lemmas.
+\appendix
+\emergencystretch=3em
+% Appendix to "When does the outer sum determine a three-run Ulam word?"
+% (working paper 002).
+% Inclusion: after \appendix, \input this file before the bibliography.
+% It uses the preamble of manuscript.tex (theorem/lemma environments,
+% \U and \bit macros) and expands the even case of the proof of
+% Theorem~\ref{period} (Section 5) into a self-contained paper proof,
+% following the Lean development module by module.  The correspondence
+% table at the end lists the Lean identifier of every step.
+%
+% Honesty note.  Exactly one step is stated as an explicit Assumption
+% (Assumption A, the closed form of the penultimate row).  This mirrors
+% the formal development, where the penultimate row is the hypothesis
+% `previous` of even_row_seam_of_previous and no standalone theorem
+% asserts its closed form.  The assumption is discharged in
+% Lemma~\ref{app-penultimate} below by the parity rule; the discharge is
+% the inline argument that even_period_of_odd_odd supplies to
+% even_period_of_previous.  Numerical corroboration is recorded in a
+% remark.
+
+\section{The even case of Theorem~\ref{period}: a complete proof}
+\label{app-even}
+
+This appendix writes out the even half of the proof of
+Theorem~\ref{period} in full.  Fix $m\ge2$ even and put $t=m-2$, so $t$
+is even.  Let $P=2^k$ be a power of two with $m\le P$; equivalently
+$t+1<P$.  We prove that
+\[
+ T_m(a,b)=T_m(a\bmod P,\,b\bmod P)\qquad\text{for all }a,b\ge0,
+\]
+including the axes, so $P$ is a common period in each coordinate on the
+closed quadrant.  Section~5 identifies the least period and all its multiples; it is recalled
+in Remark~\ref{app-boundary} at the end.
+
+\paragraph{Notation.}
+As in Section~2, for $s,A,B\ge0$,
+\[
+ C_s(A,B)=\#\{(x,y)\in\mathbb N_0^2:x+y=s,\ x\bit A=y\bit B=0\}
+ =\#\{x\le s: x\bit A=0,\ (s-x)\bit B=0\},
+\]
+and we extend the notation by $C_{-1}(A,B)=0$.  Substituting $x\mapsto
+s-x$ gives $C_s(A,B)=C_s(B,A)$.  Write $F_t(a,b)$ for the indicator of
+$0^a1^{t+2}0^b\in\U$, i.e.\ $F_t(a,b)=T_{t+2}(a,b)$ in the notation of
+Section~1.  The cut recurrence \eqref{rec} and the two-block boundary
+rule give, for all $a,b\ge0$,
+\begin{align*}
+ F_t(0,0)&=0,\\
+ F_t(0,b+1)&=[(t+1)\bit b=0],\\
+ F_t(a+1,0)&=[a\bit(t+1)=0],\\
+ F_t(a+1,b+1)&=\big[F_t(a,b+1)+C_t(a,b)+F_t(a+1,b)=1\big].
+\end{align*}
+The table at the end of the appendix identifies the formal definitions and the lemma that relates this recurrence to word membership.
+
+\begin{lemma}[Splitting a count by the lowest digit]
+\label{app-split}
+For all $s,A,B\ge0$, writing $\alpha=\lfloor A/2\rfloor$,
+$\beta=\lfloor B/2\rfloor$,
+\begin{align*}
+ C_{2s+1}(A,B)&=\big([A\text{ even}]+[B\text{ even}]\big)\,C_s(\alpha,\beta),\\
+ C_{2s}(A,B)&=C_s(\alpha,\beta)+[A,B\text{ both even}]\,C_{s-1}(\alpha,\beta).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Split each summand $x$ by its lowest digit, $x=2x'+u$, and likewise
+$y=2y'+v$ with $u,v\in\{0,1\}$.  Since $x\bit A=0$ holds if and only if
+$x'\bit\alpha=0$ and ($u=0$ or $A$ even), and similarly for $y$, each
+admissible pair of digits contributes a multiple of a count at the
+halved masks.  For $x+y=2s+1$ the digit pairs are $(u,v)=(0,1)$ and
+$(1,0)$, contributing $[B\text{ even}]\,C_s(\alpha,\beta)$ and
+$[A\text{ even}]\,C_s(\alpha,\beta)$.  For $x+y=2s$ the digit pairs are
+$(0,0)$, contributing $C_s(\alpha,\beta)$ unconditionally, and $(1,1)$,
+contributing $C_{s-1}(\alpha,\beta)$ exactly when both masks are even.
+This is \texttt{count\_odd\_sum} and \texttt{count\_even\_sum}, in the
+\texttt{pairCount}/\texttt{priorCount} forms \texttt{pair\_odd},
+\texttt{pair\_even}, \allowbreak\ \texttt{prior\_odd}, \allowbreak\ \texttt{prior\_even}.
+\end{proof}
+
+\begin{corollary}[Halving a count with an odd mask]
+\label{app-lowmask}
+If $t$ is even and at least one of $A,B$ is odd, then
+$C_t(A,B)=C_{t/2}(\lfloor A/2\rfloor,\lfloor B/2\rfloor)$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{app-split} with $2s=t$: the second summand vanishes.
+This is \texttt{low\_mask\_count}.
+\end{proof}
+
+\paragraph{The predecessor of a mask.}
+For a width $k\ge0$ define
+\[
+ \operatorname{prev}_k(A)=
+ \begin{cases} A-1,&A\ge1,\\ 2^k-1,&A=0,\end{cases}
+\]
+the predecessor of $A$ read within $k$ digits, where $0$ borrows across
+the whole width (\texttt{previousMask}).  Halving interacts with it by
+\[
+ \operatorname{prev}_{k+1}(2\alpha)=2\operatorname{prev}_k(\alpha)+1,
+ \qquad
+ \operatorname{prev}_{k+1}(2\alpha+1)=2\alpha,
+\]
+including at $\alpha=0$, where
+$2\operatorname{prev}_k(0)+1=2(2^k-1)+1=2^{k+1}-1$
+(\texttt{prev\_even}, \allowbreak\ \texttt{prev\_odd}).
+
+\begin{lemma}[The previous-mask lemma]
+\label{app-prevmask}
+Let $s<2^k$.  If
+\[
+ C_s(A,B)+C_{s-1}(A,B)\le1,
+\]
+then
+\[
+ C_s(\operatorname{prev}_k(A),B)=C_s(A,B)+C_{s-1}(A,B).
+\]
+This is \texttt{previous\_mask\_small}.
+\end{lemma}
+\begin{proof}
+Induction on $k$.  For $k=0$ we have $s=0$, both counts on the right
+are $C_0=1$ and $C_{-1}=0$, and
+$C_0(\operatorname{prev}_0(A),B)=1$.  For the step, split $s,A,B$ by
+parity and reduce every term by Lemma~\ref{app-split} and the two
+halving identities for $\operatorname{prev}$.  Put
+$u=\lfloor s/2\rfloor$, $\alpha=\lfloor A/2\rfloor$,
+$\beta=\lfloor B/2\rfloor$ and
+\[
+ X=C_u(\alpha,\beta),\qquad Y=C_{u-1}(\alpha,\beta),\qquad
+ Z=C_u(\operatorname{prev}_k(\alpha),\beta).
+\]
+Every term of the goal and of the hypothesis becomes a combination of
+$X,Y,Z$ with coefficients in $\{0,1,2,3\}$:
+
+\smallskip
+\begin{center}\small
+\begin{tabular}{@{}ccccll@{}}
+$s$&$A$&$B$&left side&right side (= hypothesis sum)&note\\\hline
+$2u$&$2\alpha$&$2\beta$&$Z$&$X+3Y$&$Y=0$ forced\\
+$2u$&$2\alpha$&$2\beta{+}1$&$Z$&$X+Y$&induction\\
+$2u$&$2\alpha{+}1$&$2\beta$&$X+Y$&$X+Y$&direct\\
+$2u$&$2\alpha{+}1$&$2\beta{+}1$&$X$&$X$&direct\\
+$2u{+}1$&$2\alpha$&$2\beta$&$Z$&$3X+Y$&$X=0$ forced\\
+$2u{+}1$&$2\alpha$&$2\beta{+}1$&$0$&$2X$&$X=0$ forced\\
+$2u{+}1$&$2\alpha{+}1$&$2\beta$&$2X$&$2X$&direct\\
+$2u{+}1$&$2\alpha{+}1$&$2\beta{+}1$&$X$&$X$&direct
+\end{tabular}
+\end{center}
+\smallskip
+
+\noindent In each row the hypothesis (the right side is $\le1$)
+implies $X+Y\le1$ whenever $Z$ is present with a nonzero coefficient,
+so the induction hypothesis $Z=X+Y$ applies; where a coefficient $2$
+or $3$ occurs, the hypothesis first forces the corresponding count to
+be $0$.  Substituting $Z=X+Y$ makes the two sides equal in all eight
+rows, as the reader can check row by row.  The width hypothesis
+$s<2^k$ is what licenses the induction: it keeps every summand
+$x\le s$ inside $k$ digits, so the predecessor is computed digit by
+digit within the width, and it halves to $\lfloor s/2\rfloor<2^k$ at
+each step.
+\end{proof}
+
+\begin{lemma}[The full mask]
+\label{app-fullmask}
+For $s<2^k$, $C_s(2^k-1,B)=[s\bit B=0]$.
+\end{lemma}
+\begin{proof}
+For $x\le s<2^k$ one has $x\bit(2^k-1)=x$, so the condition
+$x\bit(2^k-1)=0$ forces $x=0$, and the remaining term is
+$[s\bit B=0]$.  This is \texttt{pair\_full\_mask}; the same statement
+for the central count is \texttt{hit\_last\_\allowbreak{}row}.
+\end{proof}
+
+\begin{lemma}[The one-sided neighbour]
+\label{app-leftneighbor}
+Let $t=2s$ and put $X=C_s(A,B)+C_{s-1}(A,B)$.  Suppose $X\le1$, and
+suppose the mixed-parity evaluation
+$F_{2s}(2A,2B+1)=[C_{2s}(2A-1,2B)=1]$ holds when $A\ge1$ (it is the
+(odd, even) case of Lemma~\ref{app-parity} below).  Then
+\[
+ F_{2s}(2A,2B+1)=[X=1].
+\]
+This is \texttt{left\_neighbor}, applied there at width $k=s+1$,
+where $s<2^{s+1}$ is automatic.
+\end{lemma}
+\begin{proof}
+If $A\ge1$, Lemma~\ref{app-split} gives
+$C_{2s}(2A-1,2B)=C_s(A-1,B)$, since $2A-1$ is odd and the second
+summand vanishes; and $A-1=\operatorname{prev}_{s+1}(A)$, so
+Lemma~\ref{app-prevmask} gives $C_s(A-1,B)=X$, proving the claim via
+the assumed evaluation.  If $A=0$, the axis rule gives
+$F_{2s}(0,2B+1)=[(2s+1)\bit(2B)=0]$.  The lowest digit of
+$(2s+1)\bit(2B)$ is $0$, and halving gives $s\bit B$ in the higher
+digits, so this is $[s\bit B=0]$.  By Lemma~\ref{app-fullmask} at
+width $s+1$ and then Lemma~\ref{app-prevmask} (using $X\le1$),
+$[s\bit B=0]=C_s(2^{s+1}-1,B)=C_s(0,B)+C_{s-1}(0,B)=X$, and since
+$X\in\{0,1\}$ the claim follows.
+\end{proof}
+
+\begin{lemma}[The parity rule below a bound]
+\label{app-parity}
+Let $t$ be even and $N\ge0$.  Suppose that
+$F_t(x+1,y+1)=\mathrm{false}$ for all even $x,y$ with $x+y<N$
+(both outer lengths odd).  Then for all $a,b$ with $a+b<N$,
+\[
+ F_t(a+1,b+1)=\big[a\not\equiv b\pmod 2\big]\cdot\big[C_t(a,b)=1\big],
+\]
+Thus a cell is accepted precisely when the parities differ and the central count is one.
+\end{lemma}
+\begin{proof}
+Strong induction on $n=a+b$.  If $a,b$ are both even, the claim is
+the hypothesis.  Let $a$ be even and $b$ odd.  We show both outer
+neighbours in the recurrence for $F_t(a+1,b+1)$ vanish.  First
+$F_t(a+1,b)=\mathrm{false}$: writing $b=b'+1$ with $b'$ even, this is
+an odd--odd cell at bound $a+b'<N$, false by hypothesis.  Second
+$F_t(a,b+1)=\mathrm{false}$: if $a=0$ the axis rule gives
+$[(t+1)\bit b=0]$, which fails because $t+1$ and $b$ are both odd, so
+their AND is odd (\texttt{boundary\_even\_even}); if $a\ge1$ the
+induction hypothesis at $(a-1,b)$, whose sum is $n-1$, gives the
+value $[a-1\not\equiv b]\cdot[\,\cdot\,]=0$ since $a-1$ and $b$ are
+both odd.  Hence $F_t(a+1,b+1)=[C_t(a,b)=1]$, as claimed.  The case
+$a$ odd, $b$ even follows by exchanging the coordinates
+(\texttt{threeRunTest\_symm} and $C_t(a,b)=C_t(b,a)$,
+\texttt{middle\_count\_symm}).  Finally let $a,b$ both be odd,
+$a=a'+1$, $b=b'+1$ with $a',b'$ even.  The induction hypothesis at
+$(a',b'+1)$ and $(a'+1,b')$ (sums $n-1$) evaluates the two outer
+neighbours of the cell $(a'+2,b'+2)$ as $[C_t(a',b'+1)=1]$ and
+$[C_t(a'+1,b')=1]$.  By Corollary~\ref{app-lowmask},
+$C_t(a',b'+1)=C_{t/2}(a'/2,b'/2)=C_t(a'+1,b'+1)$, and likewise
+$C_t(a'+1,b')=C_t(a'+1,b'+1)$.  Writing $X=C_t(a'+1,b'+1)$, the
+recurrence therefore reads $[X{=}1]+X+[X{=}1]=1$ at the centre, which
+never holds: the total is $0$ if $X=0$, $3$ if $X=1$, and $\ge2$ if
+$X\ge2$.  So $F_t(a'+2,b'+2)=\mathrm{false}$, matching the claim
+since the parities agree.
+\end{proof}
+
+\begin{theorem}[Odd--odd exclusion]
+\label{app-oddodd}
+For all $s,a,b\ge0$, $F_{2s}(2a+1,2b+1)=\mathrm{false}$: with an even
+middle length, two positive odd outer lengths are never accepted.
+This is \texttt{odd\_odd\_rejected}.
+\end{theorem}
+\begin{proof}
+Strong induction on $n=2a+2b$.  The odd--odd cells below the bound,
+i.e.\ $F_{2s}(i+1,j+1)=\mathrm{false}$ for even $i,j$ with $i+j<n$,
+are instances of the induction hypothesis at
+$(i/2,j/2)$, since $2(i/2)+2(j/2)=i+j<n$.  Lemma~\ref{app-parity}
+with $N=n$ therefore evaluates every mixed cell below the bound:
+$F_{2s}(i+1,j+1)=[C_{2s}(i,j)=1]$ when $i\not\equiv j\pmod2$ and
+$i+j<n$.  By Lemma~\ref{app-split} the central count of the target
+cell is
+\[
+ C_{2s}(2a,2b)=C_s(a,b)+C_{s-1}(a,b)=:X.
+\]
+The recurrence at $(2a+1,2b+1)$ is
+$[F_{2s}(2a,2b+1)+X+F_{2s}(2a+1,2b)=1]$.  If $X\ge2$ the total is at
+least $2$ and the cell is rejected.  If $X\le1$,
+Lemma~\ref{app-leftneighbor} (for $a\ge1$, the required masks are $(2a-1,2b)$, whose sum is $n-1<n$; for $a=0$, the lemma uses its axis case)
+gives $F_{2s}(2a,2b+1)=[X=1]$, and exchanging the coordinates gives
+$F_{2s}(2a+1,2b)=[X=1]$ as well.  The total is then $0$ (if $X=0$)
+or $3$ (if $X=1$), never $1$, and the cell is rejected.
+\end{proof}
+
+\paragraph{The seam.}
+It remains to pass from the parity rule to periodicity.  The passage
+goes through the last two rows of the $P$-square.  Recall $P=2^k$ and
+$t+1<P$, hence $k\ge1$.
+
+\begin{lemma}[The penultimate count]
+\label{app-penultcount}
+For odd $b$, $C_t(P-2,b)=[t\bit b=0]$.
+\end{lemma}
+\begin{proof}
+Separate the summand $x=0$, which contributes $[t\bit b=0]$.  For
+$1\le x\le t$ we have $x<P$, and $x\bit(P-2)=0$ forces $x=1$: the
+mask $P-2$ has every digit in positions $1,\dots,k-1$ set, so $x$ has
+no digit there, and $x\ge1$ leaves only the lowest digit.  But then
+$y=t-x=t-1$ is odd, and $y\bit b=0$ is impossible for odd $b$, whose
+lowest digit meets the lowest digit of $y$.  So there are no further
+summands.  This is the count computed inside
+\texttt{even\_\allowbreak{}period\_of\_odd\_odd}.
+\end{proof}
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{Assumption A (the penultimate row).}
+For all $b\ge0$,
+\[
+ F_t(P-1,b+1)=\big[b\text{ odd}\big]\cdot\big[t\bit b=0\big].
+\]
+\emph{Status.} In the formal development this closed form of row
+$P-1$ is not a standalone theorem: it is the hypothesis
+\texttt{previous} of \texttt{even\_\allowbreak{}row\_\allowbreak{}seam\_of\_previous}
+(and of \texttt{even\_\allowbreak{}period\_of\_previous}).  We therefore state it
+as an assumption of Lemma~\ref{app-seam} and discharge it separately
+in Lemma~\ref{app-penultimate}, by the parity rule; the discharge is
+exactly the argument that \texttt{even\_\allowbreak{}period\_of\_odd\_odd}
+supplies to \texttt{even\_\allowbreak{}period\_of\_previous}.  It is also
+corroborated numerically: in the independent audit of the final
+package the row formula (in the form ``$c$ even and
+$t\bit(c-1)=0$'' for the entry at column $c$) held for every even
+middle length $m$ with $2\le m\le128$, with no failures
+(\texttt{even\_previous\_\allowbreak{}row\_or\_column\_failures} $=0$).
+\end{minipage}}
+\end{center}
+
+\begin{lemma}[The row seam from the penultimate row]
+\label{app-seam}
+Let $t$ be even and $t+1<P$.  Under Assumption~A, for all $b\ge0$,
+\[
+ F_t(P,b)=F_t(0,b).
+\]
+This is \texttt{even\_\allowbreak{}row\_\allowbreak{}seam\_of\_previous}.
+\end{lemma}
+\begin{proof}
+Induction on $b$.  For $b=0$ the axis rule gives
+$F_t(P,0)=[(P-1)\bit(t+1)=0]$; since $t+1<P$ we have
+$(P-1)\bit(t+1)=t+1\ne0$, so $F_t(P,0)=\mathrm{false}=F_t(0,0)$.
+For the step, assume $F_t(P,b)=F_t(0,b)$ and use the recurrence at
+$(P,b+1)$:
+\[
+ F_t(P,b+1)=\big[u+v+w=1\big],
+\]
+where $u=F_t(P-1,b+1)=[b\text{ odd}]\cdot[t\bit b=0]$ by Assumption~A,
+$v=C_t(P-1,b)=[t\bit b=0]$ by Lemma~\ref{app-fullmask}, and
+$w=F_t(P,b)=F_t(0,b)$ by the induction hypothesis.  The target is
+$F_t(0,b+1)=[(t+1)\bit b=0]$.  Two digit facts, for $t$ even, finish
+the proof (\texttt{even\_mask\_succ\_zero},
+\texttt{even\_mask\_pair}):
+\[
+ (t+1)\bit b=0\ \Longleftrightarrow\ t\bit b=0\ \text{and}\ b\ \text{even},
+ \qquad
+ t\bit(2q+1)=t\bit(2q).
+\]
+If $b=0$: $u=0$, $v=1$, $w=F_t(0,0)=0$, total $1$, and the target is
+$[(t+1)\bit0=0]=1$.  If $b\ge1$ is even: $u=0$; the first digit fact
+makes the target equal to $v$; and
+$w=F_t(0,b)=[(t+1)\bit(b-1)=0]=0$ because $b-1$ and $t+1$ are both
+odd.  The total is $v$, and $[v=1]$ is the target.  If $b$ is odd:
+the target is $0$ by the first digit fact.  Here $u=v$, and
+$w=[(t+1)\bit(b-1)=0]$ with $b-1$ even, so by the two digit facts
+$w=1$ implies $t\bit(b-1)=0$, i.e.\ $t\bit b=0$, i.e.\ $v=1$.  The
+total $2v+w$ is therefore $0$, $2$ or $3$, never $1$, and
+$F_t(P,b+1)=0$ as required.
+\end{proof}
+
+\begin{lemma}[Discharging Assumption A]
+\label{app-penultimate}
+Let $t$ be even and $t+1<P$.  Then Assumption~A holds.
+\end{lemma}
+\begin{proof}
+Write $P-1=(P-2)+1$ with $P-2$ even.  The parity rule
+(Lemma~\ref{app-parity} without bound, using
+Theorem~\ref{app-oddodd}) at $(a,b)=(P-2,b)$ gives
+\[
+ F_t(P-1,b+1)=\big[b\text{ odd}\big]\cdot\big[C_t(P-2,b)=1\big].
+\]
+For odd $b$, Lemma~\ref{app-penultcount} gives
+$C_t(P-2,b)=[t\bit b=0]$, so $[C_t(P-2,b)=1]=[t\bit b=0]$.  For even
+$b$ both sides of Assumption~A vanish through the factor
+$[b\text{ odd}]$.  Hence Assumption~A holds for all $b$.
+\end{proof}
+
+\begin{lemma}[One seam is enough]
+\label{app-oneseam}
+The identity $F_t(a,b)=F_t(a\bmod P,b\bmod P)$ for all $a,b\ge0$
+holds if and only if both seams of the closed square agree:
+$F_t(P,b)=F_t(0,b)$ for $b\le P$ and $F_t(a,P)=F_t(a,0)$ for $a\le P$.
+By the symmetry $F_t(a,b)=F_t(b,a)$ the row seam alone implies the
+column seam.  These are \texttt{period\_iff\_\allowbreak{}seams} and
+\texttt{period\_iff\_one\_\allowbreak{}seam}; the extension from the square to
+the whole quadrant is \texttt{period\_from\_finite\_checks}
+(the converse is \texttt{finite\_checks\_of\_\allowbreak{}period}).
+\end{lemma}
+\begin{proof}
+Necessity follows from $P\bmod P=0$. For sufficiency, first consider
+$0\le a,b\le P$. When both coordinates are less than $P$ they already
+equal their residues. When exactly one coordinate equals $P$, the
+corresponding seam gives the equality. At the remaining corner,
+\[
+ F_t(P,P)=F_t(0,P)=F_t(0,0)
+\]
+by the row and column seams in succession.
+
+We now induct strongly on $a+b$. If one coordinate is zero, the axis
+rule gives the equality at once when the other is less than $P$.
+For a positive other coordinate $c$ divisible by $P$, its mask $c-1$
+has all its low $k$ bits set. Since $0<t+1<P$, the axis indicator
+vanishes, agreeing with $F_t(0,0)$. For $c\bmod P>0$, the masks $c-1$
+and $(c\bmod P)-1$ have the same low $k$ bits, so they give the same
+axis indicator.
+
+For $a,b>0$, put $i=(a-1)\bmod P$ and $j=(b-1)\bmod P$. The central
+counts $C_t(a-1,b-1)$ and $C_t(i,j)$ are equal because each summand is
+at most $t<P$ and sees only the low $k$ bits of its mask. By induction
+the two predecessors of $(a,b)$ agree with their residue values.
+By the closed-square check, those same values are $F_t(i,j+1)$
+and $F_t(i+1,j)$, respectively. The cut recurrence therefore gives
+$F_t(a,b)=F_t(i+1,j+1)$. A final use of the closed-square check gives
+$F_t(i+1,j+1)=F_t(a\bmod P,b\bmod P)$, as required.
+\end{proof}
+
+\begin{theorem}[The even case]
+\label{app-evencase}
+Let $m\ge2$ be even and $P=2^k\ge m$.  Then for all $a,b\ge0$,
+\[
+ T_m(a,b)=T_m(a\bmod P,b\bmod P),
+\]
+so $P$ is a common period of $T_m$ in each coordinate on the closed
+quadrant, axes included.  This is \texttt{even\_middle\_\allowbreak{}period} and
+\texttt{even\_middle\_ulam\_mod}.
+\end{theorem}
+\begin{proof}
+With $t=m-2$ (even) and $t+1<P$,
+Theorem~\ref{app-oddodd} supplies the odd--odd hypothesis of the
+parity rule; Lemma~\ref{app-penultimate} discharges Assumption~A;
+Lemma~\ref{app-seam} gives the row seam; and
+Lemma~\ref{app-oneseam} gives the identity.  The chain is
+\texttt{even\_\allowbreak{}period\_of\_odd\_odd} followed by
+\texttt{even\_\allowbreak{}period\_of\_previous}.
+\end{proof}
+
+\begin{remark}[The boundary, and minimality]
+\label{app-boundary}
+For this minimality statement, take $P$ to be the least power of two at least $m$. On the axis $a=0$ the indicator is $[(m-1)\bit(b-1)=0]$ for $b\ge1$
+(\texttt{boundary\_test}); it has period $P$, and no positive
+$p<P$ is a period of that row, indeed every common period of all
+rows is a multiple of $P$ (\texttt{boundary\_\allowbreak{}period\_lower\_\allowbreak{}bound},
+\texttt{boundary\_power\_\allowbreak{}period}).  Combined with
+Theorem~\ref{app-evencase}, a positive integer $p$ is a common
+period in the second coordinate if and only if $P\mid p$, where $P$
+is the least power of two at least $m$ (\texttt{even\_rightPeriod\_iff});
+likewise in the first coordinate by symmetry.
+\end{remark}
+
+\paragraph{Correspondence with the formal development.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.27\linewidth}p{0.68\linewidth}@{}}\toprule
+Appendix step & Lean identifier\\\midrule
+$F_t$, recurrence, boundary & \texttt{threeRunTest}, \allowbreak\ \texttt{threeRunTest\_correct}\\
+$C_s$ & \texttt{pairCount} (\texttt{prefixCount}, \allowbreak\ \texttt{hit}); \allowbreak\ \texttt{middleCutCount}\\
+Lemma~\ref{app-split} & \texttt{count\_odd\_sum}, \allowbreak\ \texttt{count\_even\_sum}; \allowbreak\ \texttt{pair\_odd}, \allowbreak\ \texttt{pair\_even}, \allowbreak\ \texttt{prior\_odd}, \allowbreak\ \texttt{prior\_even}\\
+Corollary~\ref{app-lowmask} & \texttt{low\_mask\_count}\\
+$\operatorname{prev}_k$ & \texttt{previousMask}; \allowbreak\ \texttt{prev\_even}, \allowbreak\ \texttt{prev\_odd}\\
+Lemma~\ref{app-prevmask} & \texttt{previous\_mask\_small}\\
+Lemma~\ref{app-fullmask} & \texttt{pair\_full\_mask}; \allowbreak\ \texttt{hit\_last\_\allowbreak{}row}\\
+Lemma~\ref{app-leftneighbor} & \texttt{left\_neighbor}\\
+Lemma~\ref{app-parity} & \texttt{even\_parity\_of\_odd\_odd\_below}, \allowbreak\ \texttt{even\_parity\_of\_odd\_odd}; \allowbreak\ \texttt{boundary\_even\_even}\\
+Theorem~\ref{app-oddodd} & \texttt{odd\_odd\_rejected}\\
+Symmetry & \texttt{threeRunTest\_symm}, \allowbreak\ \texttt{middle\_count\_symm}\\
+Lemma~\ref{app-penultcount} & count inside \texttt{even\_\allowbreak{}period\_of\_odd\_odd}\\
+Assumption~A & hypothesis \texttt{previous} of \texttt{even\_\allowbreak{}row\_\allowbreak{}seam\_of\_previous}, \allowbreak\ \texttt{even\_\allowbreak{}period\_of\_previous}\\
+Lemma~\ref{app-seam} & \texttt{even\_\allowbreak{}row\_\allowbreak{}seam\_of\_previous}; \allowbreak\ \texttt{even\_mask\_succ\_zero}, \allowbreak\ \texttt{even\_mask\_pair}\\
+Lemma~\ref{app-penultimate} & the \texttt{previous} argument in \texttt{even\_\allowbreak{}period\_of\_odd\_odd}\\
+Lemma~\ref{app-oneseam} & \texttt{period\_iff\_\allowbreak{}seams}, \allowbreak\ \texttt{period\_iff\_one\_\allowbreak{}seam}, \allowbreak\ \texttt{period\_from\_finite\_checks}, \allowbreak\ \texttt{finite\_checks\_of\_\allowbreak{}period}\\
+Theorem~\ref{app-evencase} & \texttt{even\_middle\_\allowbreak{}period}, \allowbreak\ \texttt{even\_middle\_ulam\_mod}\\
+Remark~\ref{app-boundary} & \texttt{boundary\_test}, \allowbreak\ \texttt{boundary\_\allowbreak{}period\_lower\_\allowbreak{}bound}, \allowbreak\ \texttt{boundary\_power\_\allowbreak{}period}, \allowbreak\ \texttt{even\_rightPeriod\_iff}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{ad} P. Adutwum, H. Clark, R. Emerson, A. (S.) Sheydvasser, A. (S.) Sheydvasser and A. Tougouma, \emph{Distributions of Ulam words up to length 30}, Integers 25 (2025), A102. \href{https://doi.org/10.5281/zenodo.17535327}{doi:10.5281/zenodo.17535327}.
+\bibitem{clark} H. A. Clark, \emph{Patterns Among Ulam Words}, Honors Theses 479, Bates College (2025). \url{https://scarab.bates.edu/honorstheses/479/}.
+\bibitem{mand} A. Mandelshtam, \emph{On fractal patterns in Ulam words}, arXiv:2211.14229. \url{https://arxiv.org/abs/2211.14229}.
+\end{thebibliography}
+\end{document}
