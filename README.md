@@ -1,8 +1,12 @@
 # When does the outer sum determine a three-run Ulam word?
 
-A proof of Conjecture 4 of Adutwum et al. (*Patterns Among Ulam Words*,
-INTEGERS 25 (2025), #A102), together with its converse, a period
-classification, and a complete Lean 4 formalization.
+An independent, Lean-verified proof of Conjecture 4 of Adutwum et al.
+(*Patterns Among Ulam Words*, INTEGERS 25 (2025), #A102), together
+with its converse, a period classification, and a complete Lean 4
+formalization. An earlier preprint by Shaoshi Zhou (Zenodo, April–May
+2026, doi:10.5281/zenodo.20466492) also claims a proof of Conjecture 4;
+it is not peer-reviewed and we have not independently verified it. The
+converse and the period classification below do not appear there.
 
 ## Result
 
@@ -58,8 +62,15 @@ and both parity cases of the period theorem, and the review of the
 first draft included a separate rebuild of the archived Lean project.
 
 Status: not yet peer-reviewed. The original authors were contacted
-on 6 December 2026; human external review remains open.
+on 6 December 2026; on 8 December 2026 Hopper Clark replied that he
+intends to read the manuscript, with comments possibly delayed by
+examinations, and pointed us to Zhou's preprint above. Human external
+review remains open.
 
 ## License
 
-Manuscript: CC BY 4.0. Lean sources: MIT.
+Copyright (c) 2026 Masahiro Maruyama (丸山まさひろ).
+Manuscript (`paper/`): CC BY 4.0 — see `LICENSE-CC-BY-4.0.txt`.
+Lean sources (`lean/`): MIT — see `LICENSE-MIT.txt`.
+Note: because the repository combines two licenses, GitHub may display
+the license as "Other"; the files above are the authoritative texts.

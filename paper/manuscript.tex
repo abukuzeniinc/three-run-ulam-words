@@ -11,12 +11,12 @@
 \newcommand{\U}{\mathcal U}
 \newcommand{\bit}{\mathbin{\&}}
 \title{When does the outer sum determine a three-run Ulam word?}
-\author{Abukuzeni Mathematics Research Group\\Working paper 002}
-\date{28 November 2026}
+\author{Abukuzeni Mathematics Research Group\\Working paper 002 (revised draft)}
+\date{11 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For a fixed middle length $m\ge2$, we characterize when membership of $0^a1^m0^b$ in the binary Ulam set depends only on $a+b$ for positive $a,b$. This happens exactly when $m$ is a power of two, in which case membership is equivalent to $a+b\equiv1\pmod m$. The forward formula proves Conjecture~4 of Adutwum et al. Outside the powers of two we construct a pair of words of the same length with opposite membership and give a bound on their length. A related classification concerns translation of one outer coordinate for all nonnegative outer lengths: a positive common period exists exactly for even $m$. The proofs are accompanied by a Lean~4 formalization.
+For a fixed middle length $m\ge2$, we characterize when membership of $0^a1^m0^b$ in the binary Ulam set depends only on $a+b$ for positive $a,b$. This happens exactly when $m$ is a power of two, in which case membership is equivalent to $a+b\equiv1\pmod m$. For the power-of-two case, we give an independent proof of the formula in Conjecture~4 of Adutwum et al.; the same case is treated in an earlier preprint by Zhou. Outside the powers of two we construct a pair of words of the same length with opposite membership and give a bound on their length. A related classification concerns translation of one outer coordinate for all nonnegative outer lengths: a positive common period exists exactly for even $m$. The proofs are accompanied by a Lean~4 formalization.
 \end{abstract}
 
 \section{Words, sums and periods}
@@ -30,6 +30,8 @@ Fix $m\ge2$. On $a,b\ge1$, $T_m(a,b)$ depends only on $a+b$ if and only if $m=2^
 If $2^k<m<2^{k+1}$ there are positive $a,b,c$ with $a+b=1+c\le 2^{k+1}+2^k+1$ and $T_m(a,b)=1$, $T_m(1,c)=0$.
 \end{theorem}
 The original conjecture uses the total word length $n=a+m+b$, which has the same residue as $a+b$ modulo $m$. Adutwum et al. state the general conjecture and establish the cases $m=2,4$ in \cite{ad}. Clark discusses the same conjecture and classifies the case where an outer block has length one in Theorem~1.10 of \cite{clark}. The two-block criterion used below is already in \cite{ad}. Mandelshtam studies words with exactly two occurrences of $1$, allowing a gap between them \cite{mand}. Our results concern a contiguous middle block of variable length. For a small instance of the converse, $T_3(3,4)=1$ and $T_3(1,6)=0$: both words have length ten.
+
+Related work. Zhou's earlier preprint \cite[Theorem~5.8]{zhou} presents a proof of the power-of-two congruence for positive outer lengths. We learned of it from Clark after completing our proof of that case. We have not independently checked Zhou's proof in full. The scope of \cite{zhou} is the power-of-two case; the converse in Theorem~\ref{main}, the bounded witnesses for non-powers of two, and the common-period classification in Theorem~\ref{period} are not addressed there. We thank Hopper Clark for pointing us to Zhou's work.
 
 \section{Counting valid cuts}
 Write $u\bit v$ for bitwise AND. For positive $r,s$, the two-block word $0^r1^s$ belongs to $\U$ precisely when $(r-1)\bit(s-1)=0$. The criterion also holds after interchanging the letters or reversing the word. Indeed, when both blocks have length at least two, only the two cuts isolating an end letter can contribute, so the indicator is the exclusive OR of its two predecessors. The boundary with one block of length one has value one throughout. Pascal's recurrence modulo two gives $\binom{r+s-2}{r-1}\bmod2$, which is one exactly when the binary addition has no carries.
@@ -103,7 +105,7 @@ Even periods & \texttt{even\_rightPeriod\_iff}\\
 Odd periods & \texttt{odd\_middle\_no\_positive\_period}\\\bottomrule
 \end{tabular}
 \end{center}
-This research used ChatGPT/Codex for exploration, formalization and drafting, and Muse (Omochi) for independent arguments and rebuilds. The human project lead directed the investigation of dyadic dependence and its converse. The independent checks covered the converse and both parity cases of the period theorem. The review of the first draft included a separate rebuild of the archived Lean project. The original authors were contacted on 6 December 2026; human external review remains open. Appendix~\ref{app-even} gives the detailed proof for even middle lengths and identifies the corresponding Lean lemmas.
+This research used ChatGPT/Codex for exploration, formalization and drafting, and Muse (Omochi) for independent arguments and rebuilds. The human project lead directed the investigation of dyadic dependence and its converse. The independent checks covered the converse and both parity cases of the period theorem. The review of the first draft included a separate rebuild of the archived Lean project. The original authors were contacted on 6 December 2026; on 8 December 2026 Clark replied that he intends to read the manuscript, with comments possibly delayed by examinations. Human external review remains open, and the status of \cite{zhou} noted above is unchanged. Appendix~\ref{app-even} gives the detailed proof for even middle lengths and identifies the corresponding Lean lemmas.
 \appendix
 \emergencystretch=3em
 % Appendix to "When does the outer sum determine a three-run Ulam word?"
@@ -564,8 +566,9 @@ Remark~\ref{app-boundary} & \texttt{boundary\_test}, \allowbreak\ \texttt{bounda
 \end{center}
 
 \begin{thebibliography}{9}
-\bibitem{ad} P. Adutwum, H. Clark, R. Emerson, A. (S.) Sheydvasser, A. (S.) Sheydvasser and A. Tougouma, \emph{Distributions of Ulam words up to length 30}, Integers 25 (2025), A102. \href{https://doi.org/10.5281/zenodo.17535327}{doi:10.5281/zenodo.17535327}.
+\bibitem{ad} P. Adutwum, H. Clark, R. Emerson, A. (S.) Sheydvasser and A. Tougouma, \emph{Distributions of Ulam words up to length 30}, Integers 25 (2025), A102. \href{https://doi.org/10.5281/zenodo.17535327}{doi:10.5281/zenodo.17535327}.
 \bibitem{clark} H. A. Clark, \emph{Patterns Among Ulam Words}, Honors Theses 479, Bates College (2025). \url{https://scarab.bates.edu/honorstheses/479/}.
 \bibitem{mand} A. Mandelshtam, \emph{On fractal patterns in Ulam words}, arXiv:2211.14229. \url{https://arxiv.org/abs/2211.14229}.
+\bibitem{zhou} S. Zhou, \emph{A Determination and Proof Scheme for the Unique Decomposition of the Main Consecutive-Block Object in Conjectures Related to Ulam Words}, Zenodo (2026), versions of 17 April and 31 May 2026. \href{https://doi.org/10.5281/zenodo.20466492}{doi:10.5281/zenodo.20466492}.
 \end{thebibliography}
 \end{document}
