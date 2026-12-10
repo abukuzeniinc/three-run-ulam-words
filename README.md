@@ -72,5 +72,6 @@ review remains open.
 Copyright (c) 2026 Masahiro Maruyama (丸山まさひろ).
 Manuscript (`paper/`): CC BY 4.0 — see `LICENSE-CC-BY-4.0.txt`.
 Lean sources (`lean/`): MIT — see `LICENSE-MIT.txt`.
-Note: because the repository combines two licenses, GitHub may display
-the license as "Other"; the files above are the authoritative texts.
+Note: GitHub's license badge reflects the MIT license for the Lean
+sources; the manuscript is CC BY 4.0 as above. The files above are
+the authoritative texts.
